@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空射擊遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>太空射擊遊戲</h1>
+    <div id="gameStats">
+        <span id="scoreDisplay">分數: 0</span>
+        <span id="timerDisplay">時間: 00:00</span>
+        <span id="powerupDisplay"></span>
+    </div>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="gameOverlay">
+            <h2 id="overlayTitle">準備好了嗎？</h2>
+            <p id="overlayScore">按 Enter 開始</p>
+            <button id="gameStartButton">開始遊戲</button>
+        </div>
+    </div>
+    <div class="controls">
+        <button id="pauseBtn">暫停</button>
+        <button id="endGameBtn">結束遊戲</button>
+        <button id="shopBtn" onclick="openShop()">商店</button>
+    </div>
+
+    <div id="shopOverlay" class="hidden">
+        <h2 id="shopTitle">道具商店</h2>
+        <div style="display:inlet-block" id="shopItemsContainer"></div>
+        <button id="closeShopBtn">關閉商店</button>
+    </div>
+<script src="items.js"></script>
+
+    <script src="game.js"></script>
+</body>
+</html>

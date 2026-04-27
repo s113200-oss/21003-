@@ -1,0 +1,230 @@
+body {
+    background-color: #1a1a2e; /* Darker, more sci-fi background */
+    color: #e0e0e0; /* Lighter text for contrast */
+    font-family: 'Orbitron', sans-serif; /* A more futuristic font */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Prevent scrollbars from canvas resize */
+}
+
+/* Import Orbitron font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+
+#gameStats {
+    display: flex;
+    justify-content: space-around;
+    width: 80%; /* Adjust as needed */
+    margin-bottom: 1.5rem; /* Increased margin */
+    font-size: 1.6rem; /* Slightly larger font */
+    color: #fff;
+    background-color: rgba(25, 25, 40, 0.8); /* Darker, semi-transparent background */
+    padding: 0.8rem; /* Increased padding */
+    border-radius: 10px; /* More rounded corners */
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5); /* Cyan glow effect */
+    border: 1px solid #00ffff; /* Cyan border */
+}
+
+#gameStats span {
+    padding: 0 1.2rem; /* Increased padding */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.7); /* Subtle text shadow */
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    color: #00ffff; /* Cyan title */
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8); /* Stronger glow */
+}
+
+#gameContainer {
+    position: relative;
+    border-radius: 10px; /* Rounded corners for game container */
+    overflow: hidden; /* Ensures canvas corners are rounded */
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.7); /* Stronger cyan glow */
+}
+
+canvas {
+    background-color: #0f0f1a; /* Even darker background for canvas */
+    border: 2px solid #00ffff; /* Cyan border */
+    display: block;
+}
+
+#gameOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Slightly darker overlay */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 2.5rem; /* Larger font for overlay */
+    z-index: 100;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+#gameOverlay.hidden {
+    display: none;
+}
+
+#gameStartButton, #pauseBtn, #endGameBtn, #shopBtn, #closeShopBtn, .buy-btn {
+    padding: 1rem 2.5rem; /* Larger padding for buttons */
+    font-size: 1.6rem; /* Larger font for buttons */
+    cursor: pointer;
+    border: 2px solid #00ffff; /* Cyan border */
+    background-color: #005f6b; /* Darker cyan background */
+    color: white;
+    margin-top: 1.5rem; /* Increased margin */
+    border-radius: 8px; /* Rounded buttons */
+    transition: all 0.3s ease; /* Smooth transitions */
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.4); /* Cyan glow */
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase; /* Uppercase text */
+}
+
+#gameStartButton:hover, #pauseBtn:hover, #endGameBtn:hover, #shopBtn:hover, #closeShopBtn:hover, .buy-btn:hover {
+    background-color: #008c9e; /* Lighter cyan on hover */
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); /* Stronger glow on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+#pauseBtn, #endGameBtn, #shopBtn {
+    margin-top: 1rem;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#shopOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Even darker background for shop */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.8rem; /* Slightly larger font */
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 110;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#shopOverlay.hidden {
+    display: none;
+}
+
+#shopTitle {
+    font-size: 3.5rem; /* Larger shop title */
+    margin-bottom: 30px; /* Increased margin */
+    color: #ffcc00; /* Gold color for shop title */
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.8); /* Gold glow */
+}
+
+#shopItemsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Slightly larger grid items */
+    gap: 25px; /* Increased gap */
+    max-width: 1000px; /* Wider shop container */
+    width: 90%;
+    margin-bottom: 40px;
+}
+
+.shop-item {
+    background-color: rgba(30, 30, 50, 0.9); /* Darker item background */
+    border: 2px solid #ffcc00; /* Gold border */
+    border-radius: 12px; /* More rounded corners */
+    padding: 20px; /* Increased padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px; /* Taller items */
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.4); /* Gold glow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-item:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.8); /* Stronger glow on hover */
+}
+
+.shop-item h3 {
+    color: #00ffff; /* Cyan for item titles */
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.8rem;
+}
+
+.shop-item p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+
+.shop-item .buy-btn {
+    background-color: #28a745; /* Green buy button */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 8px rgba(40, 167, 69, 0.6);
+}
+
+.shop-item .buy-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.9);
+}
+
+#closeShopBtn {
+    background-color: #dc3545; /* Red close button */
+    color: white;
+    border: none;
+    padding: 15px 30px; /* Larger close button */
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.6);
+}
+
+#closeShopBtn:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(220, 53, 69, 0.9);
+}
+
+/* General button styling for shopBtn and endGameBtn */
+button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 2px solid white;
+    background-color: #333;
+    color: white;
+    margin-left: 5px; /* Add some spacing between buttons */
+    margin-right: 5px;
+}
